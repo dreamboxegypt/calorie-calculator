@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سعراتي">
+<meta name="description" content="حاسبة سعراتي — احسب سعرات وبروتين ودهون وكربوهيدرات أكلك اليومي من 132 صنف مصري.">
+<title>حاسبة سعراتي</title>
+<style>
+  :root{
+    --bg:#11131a; --card:#191c24; --card-2:#1f232d; --line:#2b303c;
+    --ink:#eef1f6; --ink-2:#98a2b3; --ink-3:#6b7688;
+    --teal:#2ec4a6; --teal-dim:#173f39; --amber:#f0b429; --red:#f0574d;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+    font-size:16px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  header.top{
+    position:sticky;top:0;z-index:20;
+    background:rgba(17,19,26,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 0 10px;
+  }
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;flex-direction:column}
+  .brand b{font-size:17px;font-weight:700;letter-spacing:.2px}
+  .brand span{font-size:12px;color:var(--ink-2)}
+  .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#2ec4a6,#1c8f7b);display:grid;place-items:center;flex:0 0 auto}
+  .brand-mark svg{width:20px;height:20px;display:block}
+
+  section{margin-top:18px}
+  h2.sec{font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 10px;letter-spacing:.3px}
+
+  .totals{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px 14px}
+  .totals-main{display:flex;align-items:baseline;gap:10px;justify-content:center}
+  .totals-kcal{font-size:46px;font-weight:800;color:var(--teal);line-height:1.05;letter-spacing:-.5px}
+  .totals-unit{font-size:14px;color:var(--ink-2)}
+  .totals-macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .macro{background:var(--card-2);border-radius:12px;padding:9px 4px;text-align:center}
+  .macro b{display:block;font-size:17px;font-weight:700}
+  .macro span{font-size:11.5px;color:var(--ink-2)}
+  .totals-meta{margin-top:12px;text-align:center;font-size:12px;color:var(--ink-3)}
+
+  .search{position:relative;margin-top:14px}
+  .search input{
+    width:100%;min-height:52px;padding:12px 46px 12px 14px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    color:var(--ink);font:inherit;font-size:16px;
+  }
+  .search input::placeholder{color:var(--ink-3)}
+  .search input:focus{outline:none;border-color:var(--teal)}
+  .search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--ink-3);pointer-events:none}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;min-height:40px;padding:8px 15px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--ink-2);
+    font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;
+  }
+  .chip.on{background:var(--teal);border-color:var(--teal);color:#06231e;font-weight:700}
+
+  .list{display:flex;flex-direction:column;gap:8px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .item.open{border-color:var(--teal)}
+  .item-head{
+    width:100%;display:flex;flex-direction:column;align-items:stretch;gap:2px;
+    padding:13px 14px;background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:pointer;
+    min-height:56px;
+  }
+  .item-name{font-weight:700;font-size:15.5px}
+  .item-alias{font-size:12px;color:var(--teal)}
+  .item-meta{font-size:12px;color:var(--ink-3);margin-top:2px}
+  .item-body{padding:0 14px 14px;display:none}
+  .item.open .item-body{display:block}
+  .item-per{font-size:12.5px;color:var(--ink-2);margin-bottom:10px}
+  .qty-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .qty-row label{font-size:13px;font-weight:600;color:var(--ink-2)}
+  .qty{
+    width:110px;min-height:48px;padding:8px 10px;text-align:center;
+    background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    color:var(--ink);font:inherit;font-size:17px;font-weight:700;direction:ltr;
+  }
+  .qty:focus{outline:none;border-color:var(--teal)}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .quick .chip{min-height:38px;padding:6px 13px;font-size:13px}
+  .calc{font-size:13.5px;font-weight:700;color:var(--teal);margin-bottom:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:48px;padding:10px 20px;border-radius:12px;border:1px solid transparent;
+    font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  }
+  .btn.primary{background:var(--teal);color:#06231e}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn.warn{background:var(--red);color:#fff}
+  .btn.wide{width:100%}
+
+  .empty{color:var(--ink-3);font-size:13.5px;padding:14px 2px}
+
+  .log{display:flex;flex-direction:column;gap:8px}
+  .log-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .log-info{flex:1 1 auto;min-width:0}
+  .log-name{display:block;font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .log-macros{display:block;font-size:12px;color:var(--ink-2)}
+  .log-qty{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .log-qty .qty{width:74px;min-height:44px;font-size:15px}
+  .log-unit{font-size:11.5px;color:var(--ink-3)}
+  .del{
+    flex:0 0 auto;width:44px;height:44px;border-radius:10px;border:0;
+    background:transparent;color:var(--ink-3);font-size:18px;cursor:pointer;line-height:1;
+  }
+  .del:hover,.del:focus-visible{color:var(--red);background:#2a1c1c}
+
+  .callout{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+  .callout.warn{border-color:#5a2a26;background:#221618}
+  .callout h3{margin:0 0 6px;font-size:14px}
+  .callout p{margin:0 0 12px;font-size:13px;color:var(--ink-2)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .caption{font-size:12px;color:var(--ink-3);margin-top:10px}
+
+  .bar{
+    position:fixed;inset-inline:0;bottom:0;z-index:30;
+    background:rgba(25,28,36,.96);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .bar-in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .bar-kcal{display:flex;align-items:baseline;gap:6px}
+  .bar-kcal b{font-size:24px;font-weight:800;color:var(--teal)}
+  .bar-kcal span{font-size:12px;color:var(--ink-2)}
+  .bar-macros{display:flex;gap:12px;font-size:12px;color:var(--ink-2)}
+  .bar-macros b{color:var(--ink);font-size:13px}
+  footer{margin-top:26px;padding-bottom:8px;font-size:11.5px;color:var(--ink-3);line-height:1.7}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:380px){
+    .totals-kcal{font-size:38px}
+    .bar-macros{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <b>حاسبة سعراتي</b>
+      <span id="todayLabel">—</span>
+    </div>
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#06231e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19V9M9 19V5M14 19v-7M19 19v-4"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="totalsHead">
+    <h2 class="sec" id="totalsHead">مجموع اليوم</h2>
+    <div class="totals">
+      <div class="totals-main">
+        <span class="totals-kcal" id="totKcal">٠</span>
+        <span class="totals-unit">سعر حراري</span>
+      </div>
+      <div class="totals-macros">
+        <div class="macro"><b id="totP">٠</b><span>بروتين جم</span></div>
+        <div class="macro"><b id="totF">٠</b><span>دهون جم</span></div>
+        <div class="macro"><b id="totC">٠</b><span>كرب صافي جم</span></div>
+      </div>
+      <div class="totals-meta" id="totMeta">—</div>
+    </div>
+    <div id="dayActions"></div>
+    <div class="caption" id="lastDay"></div>
+  </section>
+
+  <section aria-labelledby="addHead">
+    <h2 class="sec" id="addHead">أضف صنف</h2>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
+      </svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث بالاسم: عيش، فراخ، تونه…" aria-label="ابحث بالاسم">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
+    <div class="list" id="results" aria-live="polite"></div>
+    <div id="moreWrap"></div>
+  </section>
+
+  <section aria-labelledby="logHead">
+    <h2 class="sec" id="logHead">سجل اليوم</h2>
+    <div class="log" id="log"></div>
+    <div id="logEmpty" class="empty">لسه مفيش أصناف النهاردة. دور فوق وضيف أول صنف.</div>
+  </section>
+
+  <footer>
+    القيم من ملف ثوابت الأكل (٢ ديسمبر ٢٠٢٦) — ١٣٢ صنف. السجل محفوظ على جهازك فقط، ومش بيتبعت لأي مكان.
+  </footer>
+</main>
+
+<div class="bar" role="status" aria-live="polite">
+  <div class="bar-in">
+    <div class="bar-kcal"><b id="barKcal">٠</b><span>سعر</span></div>
+    <div class="bar-macros">
+      <span>بروتين <b id="barP">٠</b></span>
+      <span>دهون <b id="barF">٠</b></span>
+      <span>كرب <b id="barC">٠</b></span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== البيانات: 132 صنف من ملف ثوابت الأكل ===== */
+const FOODS = [{"id":1,"name":"باتون ساليه","basis":"per_100g","serving":100.0,"kcal":430.0,"p":11.0,"f":10.0,"c":67.0,"cat":"عيش ومخبوزات","aliasOf":null,"q":"باتون ساليه عيش ومخبوزات"},{"id":2,"name":"عيش بلدي","basis":"per_100g","serving":100.0,"kcal":270.0,"p":9.0,"f":1.5,"c":52.5,"cat":"عيش ومخبوزات","aliasOf":null,"q":"عيش بلدي عيش ومخبوزات"},{"id":3,"name":"عيش سوري","basis":"per_100g","serving":100.0,"kcal":275.0,"p":9.0,"f":1.2,"c":53.8,"cat":"عيش ومخبوزات","aliasOf":"عيش شاورما/شامي","q":"عيش سوري عيش ومخبوزات"},{"id":4,"name":"عيش سوري/شاورما","basis":"per_100g","serving":100.0,"kcal":275.0,"p":9.0,"f":1.2,"c":53.8,"cat":"عيش ومخبوزات","aliasOf":"عيش شاورما/شامي","q":"عيش سوري شاورما عيش ومخبوزات"},{"id":5,"name":"عيش شامي","basis":"per_100g","serving":100.0,"kcal":275.0,"p":9.0,"f":1.2,"c":53.8,"cat":"عيش ومخبوزات","aliasOf":"عيش شاورما/شامي","q":"عيش شامي عيش ومخبوزات"},{"id":6,"name":"عيش شاورما/شامي","basis":"per_100g","serving":100.0,"kcal":275.0,"p":9.0,"f":1.2,"c":53.8,"cat":"عيش ومخبوزات","aliasOf":null,"q":"عيش شاورما شامي عيش ومخبوزات"},{"id":7,"name":"عيش كيزر","basis":"per_100g","serving":100.0,"kcal":280.0,"p":9.0,"f":3.5,"c":49.5,"cat":"عيش ومخبوزات","aliasOf":null,"q":"عيش كيزر عيش ومخبوزات"},{"id":8,"name":"عيش كيتو فلورنتين (رغيف كامل)","basis":"per_piece","serving":70.0,"kcal":280.0,"p":10.0,"f":24.0,"c":2.0,"cat":"عيش كيتو","aliasOf":null,"q":"عيش كيتو فلورنتين رغيف كامل عيش كيتو"},{"id":9,"name":"عيش كيتو فلورنتين (نصف رغيف)","basis":"per_piece","serving":35.0,"kcal":140.0,"p":5.0,"f":12.0,"c":1.0,"cat":"عيش كيتو","aliasOf":null,"q":"عيش كيتو فلورنتين نصف رغيف عيش كيتو"},{"id":10,"name":"معجنات ساده","basis":"per_100g","serving":100.0,"kcal":330.0,"p":8.0,"f":12.0,"c":44.0,"cat":"معجنات","aliasOf":null,"q":"معجنات ساده معجنات"},{"id":11,"name":"بطاطس مسلوقة","basis":"per_100g","serving":100.0,"kcal":87.0,"p":1.9,"f":0.1,"c":18.3,"cat":"بطاطس","aliasOf":null,"q":"بطاطس مسلوقه بطاطس"},{"id":12,"name":"أرز بسمتي مطبوخ","basis":"per_100g","serving":100.0,"kcal":121.0,"p":3.5,"f":0.4,"c":24.8,"cat":"أرز","aliasOf":null,"q":"ارز بسمتي مطبوخ ارز"},{"id":13,"name":"أرز مصري مطبوخ","basis":"per_100g","serving":100.0,"kcal":130.0,"p":2.4,"f":0.3,"c":27.8,"cat":"أرز","aliasOf":null,"q":"ارز مصري مطبوخ ارز"},{"id":14,"name":"بطاطا مشوية","basis":"per_100g","serving":100.0,"kcal":90.0,"p":2.0,"f":0.2,"c":18.0,"cat":"بطاطا","aliasOf":null,"q":"بطاطا مشويه بطاطا"},{"id":15,"name":"جبنة رودس (بطعم شيدر)","basis":"per_100g","serving":100.0,"kcal":275.0,"p":5.3,"f":26.0,"c":5.0,"cat":"جبن","aliasOf":null,"q":"جبنه رودس بطعم شيدر جبن"},{"id":16,"name":"جبنه رودس جولد","basis":"per_100g","serving":100.0,"kcal":235.0,"p":6.0,"f":21.0,"c":5.0,"cat":"جبن","aliasOf":null,"q":"جبنه رودس جولد جبن"},{"id":17,"name":"جبنه رودس شيدر","basis":"per_100g","serving":100.0,"kcal":275.0,"p":5.3,"f":26.0,"c":5.0,"cat":"جبن","aliasOf":"جبنة رودس (بطعم شيدر)","q":"جبنه رودس شيدر جبن"},{"id":18,"name":"جبنه رومي","basis":"per_100g","serving":100.0,"kcal":400.0,"p":25.0,"f":32.0,"c":2.0,"cat":"جبن","aliasOf":null,"q":"جبنه رومي جبن"},{"id":19,"name":"جبنه فيتا","basis":"per_100g","serving":100.0,"kcal":265.0,"p":14.0,"f":21.0,"c":4.0,"cat":"جبن","aliasOf":null,"q":"جبنه فيتا جبن"},{"id":20,"name":"جبنه فيتا ثلاجة","basis":"per_100g","serving":100.0,"kcal":265.0,"p":14.0,"f":21.0,"c":4.0,"cat":"جبن","aliasOf":"جبنه فيتا","q":"جبنه فيتا ثلاجه جبن"},{"id":21,"name":"لبن لمار خالي الدسم","basis":"per_100ml","serving":100.0,"kcal":33.0,"p":3.1,"f":0.2,"c":4.8,"cat":"لبن","aliasOf":null,"q":"لبن لمار خالي الدسم لبن"},{"id":22,"name":"لبن لمار خالي اللاكتوز","basis":"per_100ml","serving":100.0,"kcal":33.0,"p":3.1,"f":0.2,"c":4.8,"cat":"لبن","aliasOf":"لبن لمار خالي الدسم","q":"لبن لمار خالي اللاكتوز لبن"},{"id":23,"name":"لبن لمار كامل الدسم","basis":"per_100ml","serving":100.0,"kcal":61.0,"p":3.2,"f":3.4,"c":4.8,"cat":"لبن","aliasOf":null,"q":"لبن لمار كامل الدسم لبن"},{"id":24,"name":"زبادي يوناني يوبوليس دابل زيرو فراولة","basis":"per_serving","serving":150.0,"kcal":93.0,"p":11.0,"f":0.0,"c":13.3,"cat":"زبادي","aliasOf":null,"q":"زبادي يوناني يوبوليس دابل زيرو فراوله زبادي"},{"id":25,"name":"زبادي يوناني يوبوليس دابل زيرو فراولة (لكل 100 جم)","basis":"per_100g","serving":100.0,"kcal":62.0,"p":7.3,"f":0.0,"c":8.9,"cat":"زبادي","aliasOf":null,"q":"زبادي يوناني يوبوليس دابل زيرو فراوله لكل 100 جم زبادي"},{"id":26,"name":"لانشون اطياب","basis":"per_100g","serving":100.0,"kcal":250.0,"p":12.0,"f":20.0,"c":4.0,"cat":"لحوم مصنعة","aliasOf":null,"q":"لانشون اطياب لحوم مصنعه"},{"id":27,"name":"كاساتا بورسعيد","basis":"per_100g","serving":100.0,"kcal":103.0,"p":3.0,"f":3.0,"c":15.0,"cat":"حلويات","aliasOf":null,"q":"كاساتا بورسعيد حلويات"},{"id":28,"name":"ايس كريم كونو شيكولاته","basis":"per_piece","serving":0.0,"kcal":180.0,"p":3.0,"f":7.0,"c":26.0,"cat":"آيس كريم","aliasOf":null,"q":"ايس كريم كونو شيكولاته ايس كريم"},{"id":29,"name":"ايس كريم كونو فانيليا","basis":"per_piece","serving":0.0,"kcal":170.0,"p":3.0,"f":6.0,"c":26.0,"cat":"آيس كريم","aliasOf":null,"q":"ايس كريم كونو فانيليا ايس كريم"},{"id":30,"name":"ايس كريم كيت كات","basis":"per_piece","serving":0.0,"kcal":260.0,"p":4.0,"f":12.0,"c":34.0,"cat":"آيس كريم","aliasOf":null,"q":"ايس كريم كيت كات ايس كريم"},{"id":31,"name":"ايس كريم ميجا شيكولاته","basis":"per_piece","serving":0.0,"kcal":260.0,"p":4.0,"f":12.0,"c":34.0,"cat":"آيس كريم","aliasOf":null,"q":"ايس كريم ميجا شيكولاته ايس كريم"},{"id":32,"name":"ايس كريم ميجا فانيليا","basis":"per_piece","serving":0.0,"kcal":240.0,"p":4.0,"f":11.0,"c":32.0,"cat":"آيس كريم","aliasOf":null,"q":"ايس كريم ميجا فانيليا ايس كريم"},{"id":33,"name":"شكشوكه","basis":"per_100g","serving":100.0,"kcal":110.0,"p":6.0,"f":7.0,"c":4.5,"cat":"أطباق بيتي","aliasOf":null,"q":"شكشوكه اطباق بيتي"},{"id":34,"name":"معمّر أحمد حبيب","basis":"per_100g","serving":100.0,"kcal":103.4,"p":2.8,"f":2.8,"c":16.2,"cat":"أطباق بيتي","aliasOf":null,"q":"معمر احمد حبيب اطباق بيتي"},{"id":35,"name":"Nescafe 3in1 Classic Sugar Free","basis":"per_sachet","serving":11.7,"kcal":26.0,"p":0.3,"f":1.0,"c":3.6,"cat":"مشروبات","aliasOf":null,"q":"nescafe 3in1 classic sugar free مشروبات"},{"id":36,"name":"زبده بلدي","basis":"per_5g","serving":5.0,"kcal":36.0,"p":0.0,"f":4.1,"c":0.0,"cat":"زيوت وسمن","aliasOf":null,"q":"زبده بلدي زيوت وسمن"},{"id":37,"name":"زيت ذره","basis":"per_5g","serving":5.0,"kcal":45.0,"p":0.0,"f":5.0,"c":0.0,"cat":"زيوت وسمن","aliasOf":null,"q":"زيت ذره زيوت وسمن"},{"id":38,"name":"زيت زيتون","basis":"per_5g","serving":5.0,"kcal":45.0,"p":0.0,"f":5.0,"c":0.0,"cat":"زيوت وسمن","aliasOf":null,"q":"زيت زيتون زيوت وسمن"},{"id":39,"name":"زيت عباد","basis":"per_5g","serving":5.0,"kcal":45.0,"p":0.0,"f":5.0,"c":0.0,"cat":"زيوت وسمن","aliasOf":null,"q":"زيت عباد زيوت وسمن"},{"id":40,"name":"سمنة بلدي","basis":"per_5g","serving":5.0,"kcal":45.0,"p":0.0,"f":5.0,"c":0.0,"cat":"زيوت وسمن","aliasOf":null,"q":"سمنه بلدي زيوت وسمن"},{"id":41,"name":"سمنه بلدي","basis":"per_5g","serving":5.0,"kcal":45.0,"p":0.0,"f":5.0,"c":0.0,"cat":"زيوت وسمن","aliasOf":null,"q":"سمنه بلدي زيوت وسمن"},{"id":42,"name":"بذور شيا","basis":"per_10g","serving":10.0,"kcal":49.0,"p":1.6,"f":3.1,"c":0.8,"cat":"ألياف وإضافات","aliasOf":null,"q":"بذور شيا الياف واضافات"},{"id":43,"name":"قشور سليوم","basis":"per_3g","serving":3.0,"kcal":6.0,"p":0.0,"f":0.0,"c":0.0,"cat":"ألياف وإضافات","aliasOf":null,"q":"قشور سليوم الياف واضافات"},{"id":44,"name":"كاكاو خام","basis":"per_5g","serving":5.0,"kcal":12.0,"p":1.0,"f":0.7,"c":1.3,"cat":"ألياف وإضافات","aliasOf":null,"q":"كاكاو خام الياف واضافات"},{"id":45,"name":"برتقال","basis":"per_100g","serving":100.0,"kcal":47.0,"p":0.9,"f":0.1,"c":9.4,"cat":"فاكهة","aliasOf":null,"q":"برتقال فاكهه"},{"id":46,"name":"تفاح","basis":"per_100g","serving":100.0,"kcal":52.0,"p":0.3,"f":0.2,"c":11.4,"cat":"فاكهة","aliasOf":null,"q":"تفاح فاكهه"},{"id":47,"name":"تفاح احمر","basis":"per_100g","serving":100.0,"kcal":52.0,"p":0.3,"f":0.2,"c":11.4,"cat":"فاكهة","aliasOf":"تفاح","q":"تفاح احمر فاكهه"},{"id":48,"name":"تفاح اخضر","basis":"per_100g","serving":100.0,"kcal":52.0,"p":0.3,"f":0.2,"c":11.4,"cat":"فاكهة","aliasOf":"تفاح","q":"تفاح اخضر فاكهه"},{"id":49,"name":"فراولة","basis":"per_100g","serving":100.0,"kcal":32.0,"p":0.7,"f":0.3,"c":5.7,"cat":"فاكهة","aliasOf":null,"q":"فراوله فاكهه"},{"id":50,"name":"موز","basis":"per_100g","serving":100.0,"kcal":89.0,"p":1.1,"f":0.3,"c":20.2,"cat":"فاكهة","aliasOf":null,"q":"موز فاكهه"},{"id":51,"name":"يوسفي","basis":"per_100g","serving":100.0,"kcal":53.0,"p":0.8,"f":0.3,"c":11.5,"cat":"فاكهة","aliasOf":null,"q":"يوسفي فاكهه"},{"id":52,"name":"بلح اسمر","basis":"per_100g","serving":100.0,"kcal":160.0,"p":1.5,"f":0.3,"c":37.0,"cat":"بلح وتمر","aliasOf":null,"q":"بلح اسمر بلح وتمر"},{"id":53,"name":"تمر","basis":"per_100g","serving":100.0,"kcal":282.0,"p":2.5,"f":0.4,"c":67.0,"cat":"بلح وتمر","aliasOf":"تمر مجفف","q":"تمر بلح وتمر"},{"id":54,"name":"تمر المدينة","basis":"per_100g","serving":100.0,"kcal":275.0,"p":2.2,"f":0.3,"c":66.0,"cat":"بلح وتمر","aliasOf":null,"q":"تمر المدينه بلح وتمر"},{"id":55,"name":"تمر مجفف","basis":"per_100g","serving":100.0,"kcal":282.0,"p":2.5,"f":0.4,"c":67.0,"cat":"بلح وتمر","aliasOf":null,"q":"تمر مجفف بلح وتمر"},{"id":56,"name":"فاصوليا بيضاء","basis":"per_100g","serving":100.0,"kcal":139.0,"p":9.7,"f":0.4,"c":18.7,"cat":"بقوليات","aliasOf":"فاصوليا بيضاء مطبوخه","q":"فاصوليا بيضاء بقوليات"},{"id":57,"name":"فاصوليا بيضاء مطبوخه","basis":"per_100g","serving":100.0,"kcal":139.0,"p":9.7,"f":0.4,"c":18.7,"cat":"بقوليات","aliasOf":null,"q":"فاصوليا بيضاء مطبوخه بقوليات"},{"id":58,"name":"فول مدمس","basis":"per_100g","serving":100.0,"kcal":110.0,"p":7.6,"f":0.4,"c":12.2,"cat":"بقوليات","aliasOf":"فول مدمس مطبوخ","q":"فول مدمس بقوليات"},{"id":59,"name":"فول مدمس مطبوخ","basis":"per_100g","serving":100.0,"kcal":110.0,"p":7.6,"f":0.4,"c":12.2,"cat":"بقوليات","aliasOf":null,"q":"فول مدمس مطبوخ بقوليات"},{"id":60,"name":"فول معلّب (Drained 130 g)","basis":"per_serving","serving":130.0,"kcal":120.0,"p":7.0,"f":0.0,"c":15.0,"cat":"بقوليات","aliasOf":null,"q":"فول معلب drained 130 g بقوليات"},{"id":61,"name":"لوبيا بيضاء","basis":"per_100g","serving":100.0,"kcal":116.0,"p":7.7,"f":0.5,"c":14.3,"cat":"بقوليات","aliasOf":"لوبيا بيضاء مطبوخه","q":"لوبيا بيضاء بقوليات"},{"id":62,"name":"لوبيا بيضاء مطبوخه","basis":"per_100g","serving":100.0,"kcal":116.0,"p":7.7,"f":0.5,"c":14.3,"cat":"بقوليات","aliasOf":null,"q":"لوبيا بيضاء مطبوخه بقوليات"},{"id":63,"name":"كاجو","basis":"per_100g","serving":100.0,"kcal":553.0,"p":18.2,"f":43.9,"c":26.9,"cat":"مكسرات","aliasOf":null,"q":"كاجو مكسرات"},{"id":64,"name":"لحمة مسلوقة بدون دهون","basis":"per_100g","serving":100.0,"kcal":200.0,"p":28.0,"f":9.0,"c":0.0,"cat":"لحم أحمر","aliasOf":null,"q":"لحمه مسلوقه بدون دهون لحم احمر"},{"id":65,"name":"لحمه حمراء مسلوقه","basis":"per_100g","serving":100.0,"kcal":200.0,"p":28.0,"f":9.0,"c":0.0,"cat":"لحم أحمر","aliasOf":null,"q":"لحمه حمراء مسلوقه لحم احمر"},{"id":66,"name":"صدر فراخ مشوي","basis":"per_100g","serving":100.0,"kcal":165.0,"p":31.0,"f":3.6,"c":0.0,"cat":"فراخ","aliasOf":null,"q":"صدر فراخ مشوي فراخ"},{"id":67,"name":"صدور فراخ مشويه","basis":"per_100g","serving":100.0,"kcal":165.0,"p":31.0,"f":3.6,"c":0.0,"cat":"فراخ","aliasOf":null,"q":"صدور فراخ مشويه فراخ"},{"id":68,"name":"وراك فراخ مشوي","basis":"per_100g","serving":100.0,"kcal":209.0,"p":26.0,"f":11.0,"c":0.0,"cat":"فراخ","aliasOf":null,"q":"وراك فراخ مشوي فراخ"},{"id":69,"name":"ورك فراخ مشوي","basis":"per_100g","serving":100.0,"kcal":209.0,"p":26.0,"f":11.0,"c":0.0,"cat":"فراخ","aliasOf":null,"q":"ورك فراخ مشوي فراخ"},{"id":70,"name":"بيض مسلوق","basis":"per_100g","serving":100.0,"kcal":155.0,"p":13.0,"f":11.0,"c":1.1,"cat":"بيض","aliasOf":null,"q":"بيض مسلوق بيض"},{"id":71,"name":"بلطي مشوي","basis":"per_100g","serving":100.0,"kcal":128.0,"p":26.0,"f":2.0,"c":0.0,"cat":"سمك","aliasOf":null,"q":"بلطي مشوي سمك"},{"id":72,"name":"تونه معلبه مصفاه","basis":"per_100g","serving":100.0,"kcal":198.0,"p":29.13,"f":8.21,"c":0.0,"cat":"سمك","aliasOf":null,"q":"تونه معلبه مصفاه سمك"},{"id":73,"name":"سردين معلب مصفي","basis":"per_100g","serving":100.0,"kcal":200.0,"p":24.0,"f":10.0,"c":0.0,"cat":"سمك","aliasOf":null,"q":"سردين معلب مصفي سمك"},{"id":74,"name":"سمك بلطي مشوي","basis":"per_100g","serving":100.0,"kcal":128.0,"p":26.0,"f":2.0,"c":0.0,"cat":"سمك","aliasOf":null,"q":"سمك بلطي مشوي سمك"},{"id":75,"name":"سمك بلطي مقلي مطعم","basis":"per_100g","serving":100.0,"kcal":240.0,"p":19.0,"f":13.0,"c":9.5,"cat":"سمك","aliasOf":null,"q":"سمك بلطي مقلي مطعم سمك"},{"id":76,"name":"سمك بوري مشوي","basis":"per_100g","serving":100.0,"kcal":150.0,"p":24.8,"f":4.9,"c":0.0,"cat":"سمك","aliasOf":null,"q":"سمك بوري مشوي سمك"},{"id":77,"name":"سمك لوت مشوي","basis":"per_100g","serving":100.0,"kcal":118.0,"p":24.9,"f":1.3,"c":0.0,"cat":"سمك","aliasOf":null,"q":"سمك لوت مشوي سمك"},{"id":78,"name":"قراميط حماتي","basis":"per_100g","serving":100.0,"kcal":150.0,"p":19.0,"f":7.5,"c":0.0,"cat":"سمك","aliasOf":null,"q":"قراميط حماتي سمك"},{"id":79,"name":"جمبري مسلوق","basis":"per_100g","serving":100.0,"kcal":118.8,"p":22.8,"f":1.6,"c":1.5,"cat":"جمبري وبحريات","aliasOf":null,"q":"جمبري مسلوق جمبري وبحريات"},{"id":80,"name":"جمبري مشوي","basis":"per_100g","serving":100.0,"kcal":154.0,"p":24.5,"f":5.0,"c":1.2,"cat":"جمبري وبحريات","aliasOf":null,"q":"جمبري مشوي جمبري وبحريات"},{"id":81,"name":"جمبري مقلي","basis":"per_100g","serving":100.0,"kcal":245.0,"p":20.7,"f":12.3,"c":11.8,"cat":"جمبري وبحريات","aliasOf":null,"q":"جمبري مقلي جمبري وبحريات"},{"id":82,"name":"مربى فراولة فيتراك لايت","basis":"per_serving","serving":20.0,"kcal":32.0,"p":0.0,"f":0.0,"c":8.0,"cat":"منتجات جاهزة","aliasOf":null,"q":"مربي فراوله فيتراك لايت منتجات جاهزه"},{"id":83,"name":"مربى فراولة فيتراك لايت (لكل 100 جم)","basis":"per_100g","serving":100.0,"kcal":160.0,"p":0.0,"f":0.0,"c":40.0,"cat":"منتجات جاهزة","aliasOf":null,"q":"مربي فراوله فيتراك لايت لكل 100 جم منتجات جاهزه"},{"id":84,"name":"طحينة خام","basis":"per_100g","serving":100.0,"kcal":595.0,"p":17.0,"f":53.0,"c":11.7,"cat":"صوص وطحينة","aliasOf":null,"q":"طحينه خام صوص وطحينه"},{"id":85,"name":"مايونيز","basis":"per_5g","serving":5.0,"kcal":34.0,"p":0.0,"f":3.7,"c":0.1,"cat":"صوص وطحينة","aliasOf":null,"q":"مايونيز صوص وطحينه"},{"id":86,"name":"بار بروتين تويفيل بندق","basis":"per_bar","serving":0.0,"kcal":170.0,"p":15.0,"f":6.0,"c":11.0,"cat":"ألواح بروتين","aliasOf":null,"q":"بار بروتين تويفيل بندق الواح بروتين"},{"id":87,"name":"شوربة لحم صافية (مرق فقط)","basis":"per_100ml","serving":100.0,"kcal":10.0,"p":1.0,"f":0.3,"c":0.0,"cat":"شوربة","aliasOf":null,"q":"شوربه لحم صافيه مرق فقط شوربه"},{"id":88,"name":"بسكوت شاتو شيكولاته","basis":"per_100g","serving":100.0,"kcal":528.0,"p":8.0,"f":24.0,"c":62.0,"cat":"حلويات","aliasOf":null,"q":"بسكوت شاتو شيكولاته حلويات"},{"id":89,"name":"بسكوت شاتو شيكولاته (بسكوته 13 جم)","basis":"per_piece","serving":13.0,"kcal":68.6,"p":1.0,"f":3.1,"c":8.1,"cat":"حلويات","aliasOf":null,"q":"بسكوت شاتو شيكولاته بسكوته 13 جم حلويات"},{"id":90,"name":"شوكليت كيك عين جمل","basis":"per_100g","serving":100.0,"kcal":365.0,"p":5.2,"f":14.3,"c":53.6,"cat":"حلويات","aliasOf":null,"q":"شوكليت كيك عين جمل حلويات"},{"id":91,"name":"شيكولاتة دارك سما","basis":"per_100g","serving":100.0,"kcal":541.0,"p":4.0,"f":31.0,"c":52.5,"cat":"حلويات","aliasOf":null,"q":"شيكولاته دارك سما حلويات"},{"id":92,"name":"حلاوة كيتو فلورنتين (15 جم)","basis":"per_serving","serving":15.0,"kcal":43.0,"p":1.0,"f":3.0,"c":2.0,"cat":"حلويات كيتو","aliasOf":null,"q":"حلاوه كيتو فلورنتين 15 جم حلويات كيتو"},{"id":93,"name":"باذنجان مشوي","basis":"per_100g","serving":100.0,"kcal":35.0,"p":1.0,"f":0.2,"c":6.2,"cat":"خضار مطبوخ","aliasOf":null,"q":"باذنجان مشوي خضار مطبوخ"},{"id":94,"name":"باذنجان مقلي بيت (مصفّى)","basis":"per_100g","serving":100.0,"kcal":180.0,"p":1.5,"f":14.0,"c":8.0,"cat":"خضار مطبوخ","aliasOf":null,"q":"باذنجان مقلي بيت مصفي خضار مطبوخ"},{"id":95,"name":"باذنجان مقلي مطعّم","basis":"per_100g","serving":100.0,"kcal":230.0,"p":3.0,"f":15.0,"c":18.0,"cat":"خضار مطبوخ","aliasOf":null,"q":"باذنجان مقلي مطعم خضار مطبوخ"},{"id":96,"name":"بامية مسلوقة","basis":"per_100g","serving":100.0,"kcal":33.0,"p":1.9,"f":0.2,"c":4.3,"cat":"خضار مطبوخ","aliasOf":null,"q":"باميه مسلوقه خضار مطبوخ"},{"id":97,"name":"باميه مطبوخة","basis":"per_100g","serving":100.0,"kcal":33.0,"p":1.9,"f":0.2,"c":4.3,"cat":"خضار مطبوخ","aliasOf":"باميه مطبوخه","q":"باميه مطبوخه خضار مطبوخ"},{"id":98,"name":"باميه مطبوخه","basis":"per_100g","serving":100.0,"kcal":33.0,"p":1.9,"f":0.2,"c":4.3,"cat":"خضار مطبوخ","aliasOf":null,"q":"باميه مطبوخه خضار مطبوخ"},{"id":99,"name":"بسله خضراء","basis":"per_100g","serving":100.0,"kcal":84.0,"p":5.4,"f":0.4,"c":10.1,"cat":"خضار مطبوخ","aliasOf":"بسله خضراء مطبوخه","q":"بسله خضراء خضار مطبوخ"},{"id":100,"name":"بسله خضراء مطبوخه","basis":"per_100g","serving":100.0,"kcal":84.0,"p":5.4,"f":0.4,"c":10.1,"cat":"خضار مطبوخ","aliasOf":null,"q":"بسله خضراء مطبوخه خضار مطبوخ"},{"id":101,"name":"بطاطس مسلوقه","basis":"per_100g","serving":100.0,"kcal":87.0,"p":1.9,"f":0.1,"c":18.3,"cat":"خضار مطبوخ","aliasOf":null,"q":"بطاطس مسلوقه خضار مطبوخ"},{"id":102,"name":"جزر مسلوق","basis":"per_100g","serving":100.0,"kcal":35.0,"p":0.8,"f":0.2,"c":5.4,"cat":"خضار مطبوخ","aliasOf":null,"q":"جزر مسلوق خضار مطبوخ"},{"id":103,"name":"جزر مطبوخ","basis":"per_100g","serving":100.0,"kcal":35.0,"p":0.8,"f":0.2,"c":5.4,"cat":"خضار مطبوخ","aliasOf":null,"q":"جزر مطبوخ خضار مطبوخ"},{"id":104,"name":"سبانخ مسلوقة","basis":"per_100g","serving":100.0,"kcal":23.0,"p":2.9,"f":0.3,"c":1.4,"cat":"خضار مطبوخ","aliasOf":null,"q":"سبانخ مسلوقه خضار مطبوخ"},{"id":105,"name":"سبانخ مطبوخة","basis":"per_100g","serving":100.0,"kcal":23.0,"p":2.9,"f":0.4,"c":1.4,"cat":"خضار مطبوخ","aliasOf":"سبانخ مطبوخه","q":"سبانخ مطبوخه خضار مطبوخ"},{"id":106,"name":"سبانخ مطبوخه","basis":"per_100g","serving":100.0,"kcal":23.0,"p":2.9,"f":0.4,"c":1.4,"cat":"خضار مطبوخ","aliasOf":null,"q":"سبانخ مطبوخه خضار مطبوخ"},{"id":107,"name":"فاصوليا خضراء","basis":"per_100g","serving":100.0,"kcal":35.0,"p":1.9,"f":0.3,"c":4.7,"cat":"خضار مطبوخ","aliasOf":"فاصوليا خضراء مطبوخه","q":"فاصوليا خضراء خضار مطبوخ"},{"id":108,"name":"فاصوليا خضراء مطبوخه","basis":"per_100g","serving":100.0,"kcal":35.0,"p":1.9,"f":0.3,"c":4.7,"cat":"خضار مطبوخ","aliasOf":null,"q":"فاصوليا خضراء مطبوخه خضار مطبوخ"},{"id":109,"name":"قرنبيط مسلوق","basis":"per_100g","serving":100.0,"kcal":23.0,"p":1.8,"f":0.5,"c":1.8,"cat":"خضار مطبوخ","aliasOf":null,"q":"قرنبيط مسلوق خضار مطبوخ"},{"id":110,"name":"كوسة مطبوخة","basis":"per_100g","serving":100.0,"kcal":17.0,"p":1.2,"f":0.3,"c":2.1,"cat":"خضار مطبوخ","aliasOf":null,"q":"كوسه مطبوخه خضار مطبوخ"},{"id":111,"name":"كوسه مطبوخه","basis":"per_100g","serving":100.0,"kcal":17.0,"p":1.2,"f":0.3,"c":2.1,"cat":"خضار مطبوخ","aliasOf":null,"q":"كوسه مطبوخه خضار مطبوخ"},{"id":112,"name":"ملوخيه مطبوخة","basis":"per_100g","serving":100.0,"kcal":40.0,"p":2.5,"f":2.0,"c":2.0,"cat":"خضار مطبوخ","aliasOf":"ملوخيه مطبوخه","q":"ملوخيه مطبوخه خضار مطبوخ"},{"id":113,"name":"ملوخيه مطبوخه","basis":"per_100g","serving":100.0,"kcal":40.0,"p":2.5,"f":2.0,"c":2.0,"cat":"خضار مطبوخ","aliasOf":null,"q":"ملوخيه مطبوخه خضار مطبوخ"},{"id":114,"name":"بصل أخضر","basis":"per_100g","serving":100.0,"kcal":32.0,"p":1.8,"f":0.2,"c":4.7,"cat":"خضار ني","aliasOf":null,"q":"بصل اخضر خضار ني"},{"id":115,"name":"جرجير","basis":"per_100g","serving":100.0,"kcal":25.0,"p":2.6,"f":0.7,"c":2.1,"cat":"خضار ني","aliasOf":null,"q":"جرجير خضار ني"},{"id":116,"name":"جزر ني","basis":"per_100g","serving":100.0,"kcal":41.0,"p":0.9,"f":0.2,"c":6.8,"cat":"خضار ني","aliasOf":null,"q":"جزر ني خضار ني"},{"id":117,"name":"خس","basis":"per_100g","serving":100.0,"kcal":15.0,"p":1.4,"f":0.2,"c":1.6,"cat":"خضار ني","aliasOf":null,"q":"خس خضار ني"},{"id":118,"name":"خس كابوتشا","basis":"per_100g","serving":100.0,"kcal":31.0,"p":1.4,"f":0.2,"c":5.3,"cat":"خضار ني","aliasOf":null,"q":"خس كابوتشا خضار ني"},{"id":119,"name":"خيار","basis":"per_100g","serving":100.0,"kcal":15.0,"p":0.7,"f":0.1,"c":3.1,"cat":"خضار ني","aliasOf":null,"q":"خيار خضار ني"},{"id":120,"name":"شبت","basis":"per_100g","serving":100.0,"kcal":43.0,"p":3.5,"f":1.1,"c":4.9,"cat":"خضار ني","aliasOf":null,"q":"شبت خضار ني"},{"id":121,"name":"طماطم","basis":"per_100g","serving":100.0,"kcal":18.0,"p":0.9,"f":0.2,"c":2.7,"cat":"خضار ني","aliasOf":null,"q":"طماطم خضار ني"},{"id":122,"name":"فجل","basis":"per_100g","serving":100.0,"kcal":16.0,"p":0.7,"f":0.1,"c":1.8,"cat":"خضار ني","aliasOf":null,"q":"فجل خضار ني"},{"id":123,"name":"فلفل","basis":"per_100g","serving":100.0,"kcal":20.0,"p":0.9,"f":0.2,"c":2.9,"cat":"خضار ني","aliasOf":null,"q":"فلفل خضار ني"},{"id":124,"name":"فلفل أخضر","basis":"per_100g","serving":100.0,"kcal":20.0,"p":0.9,"f":0.2,"c":2.9,"cat":"خضار ني","aliasOf":null,"q":"فلفل اخضر خضار ني"},{"id":125,"name":"كزبرة","basis":"per_100g","serving":100.0,"kcal":23.0,"p":2.1,"f":0.5,"c":0.9,"cat":"خضار ني","aliasOf":null,"q":"كزبره خضار ني"},{"id":126,"name":"فلامنكو بالفول السوداني","basis":"per_100g","serving":100.0,"kcal":199.2,"p":7.3,"f":10.8,"c":20.9,"cat":"تسالي","aliasOf":null,"q":"فلامنكو بالفول السوداني تسالي"},{"id":127,"name":"كبدة فراخ ني","basis":"per_100g","serving":100.0,"kcal":125.0,"p":16.9,"f":5.0,"c":0.7,"cat":"أحشاء فراخ","aliasOf":null,"q":"كبده فراخ ني احشاء فراخ"},{"id":128,"name":"قوانص فراخ ني","basis":"per_100g","serving":100.0,"kcal":100.0,"p":17.7,"f":2.5,"c":0.0,"cat":"أحشاء فراخ","aliasOf":null,"q":"قوانص فراخ ني احشاء فراخ"},{"id":129,"name":"قلوب فراخ ني","basis":"per_100g","serving":100.0,"kcal":160.0,"p":15.6,"f":10.0,"c":0.0,"cat":"أحشاء فراخ","aliasOf":null,"q":"قلوب فراخ ني احشاء فراخ"},{"id":130,"name":"وراك فراخ بدون جلد (اللحم فقط)","basis":"per_100g","serving":100.0,"kcal":179.0,"p":24.8,"f":8.15,"c":0.0,"cat":"فراخ","aliasOf":null,"q":"وراك فراخ بدون جلد اللحم فقط فراخ"},{"id":131,"name":"عيش أبيض","basis":"per_100g","serving":100.0,"kcal":266.0,"p":8.9,"f":3.3,"c":46.7,"cat":"عيش ومخبوزات","aliasOf":null,"q":"عيش ابيض عيش ومخبوزات"},{"id":132,"name":"سلطة خضراء","basis":"per_100g","serving":100.0,"kcal":20.0,"p":1.0,"f":0.2,"c":2.8,"cat":"سلطة","aliasOf":null,"q":"سلطه خضراء سلطه"}];
+
+const BASIS = {
+  per_100g:  {mode:'weight', base:100, unit:'جم'},
+  per_100ml: {mode:'volume', base:100, unit:'مل'},
+  per_5g:    {mode:'weight', base:5,   unit:'جم'},
+  per_10g:   {mode:'weight', base:10,  unit:'جم'},
+  per_3g:    {mode:'weight', base:3,   unit:'جم'},
+  per_piece: {mode:'count',  base:1,   unit:'قطعة'},
+  per_serving:{mode:'count', base:1,   unit:'حصة'},
+  per_sachet:{mode:'count',  base:1,   unit:'كيس'},
+  per_bar:   {mode:'count',  base:1,   unit:'بار'}
+};
+
+const nf0 = new Intl.NumberFormat('ar-EG', {maximumFractionDigits:0});
+const nf1 = new Intl.NumberFormat('ar-EG', {maximumFractionDigits:1});
+const byId = new Map(FOODS.map(f => [f.id, f]));
+const byName = new Map(FOODS.map(f => [f.name, f]));
+const CATS = [];
+for (const f of FOODS) if (!CATS.includes(f.cat)) CATS.push(f.cat);
+
+function basisOf(f){ return BASIS[f.basis] || BASIS.per_100g; }
+
+function normalizeAr(s){
+  s = String(s || '');
+  s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+  s = s.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+       .replace(/\u0629/g, '\u0647')
+       .replace(/\u0649/g, '\u064A')
+       .replace(/\u0624/g, '\u0648')
+       .replace(/\u0626/g, '\u064A');
+  return s.toLowerCase().replace(/[^0-9a-z\u0600-\u06FF]+/g, ' ').trim();
+}
+
+function parseNum(s){
+  const lat = String(s == null ? '' : s)
+    .replace(/[\u0660-\u0669]/g, d => String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)))
+    .replace(/[\u06F0-\u06F9]/g, d => String('\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9'.indexOf(d)))
+    .replace(/[\u066C,\u060C]/g, '');
+  const n = parseFloat(lat);
+  return isNaN(n) || n < 0 ? 0 : n;
+}
+
+function scaleOf(food, qty){
+  const b = basisOf(food);
+  return b.mode === 'count' ? qty : qty / b.base;
+}
+
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function dateAr(iso){
+  const d = new Date(iso + 'T12:00:00');
+  return d.toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
+}
+function perBaseLabel(food){
+  const b = basisOf(food);
+  if (b.mode === 'count'){
+    const g = food.serving > 0 ? ' (≈ ' + nf1.format(food.serving) + ' جم)' : '';
+    return 'لكل ' + b.unit + g + ': ' + nf0.format(food.kcal) + ' سعر';
+  }
+  return 'لكل ' + nf0.format(b.base) + ' ' + b.unit + ': ' + nf0.format(food.kcal) + ' سعر';
+}
+function macrosLine(kcal, p, f, c){
+  return nf0.format(kcal) + ' سعر · بروتين ' + nf1.format(p) + ' · دهون ' + nf1.format(f) + ' · كرب صافي ' + nf1.format(c);
+}
+
+/* ===== الحالة ===== */
+const DAY_KEY = 's7r.day.v1';
+const LAST_KEY = 's7r.lastday.v1';
+
+let day = loadDay();
+let lastDay = loadJSON(LAST_KEY, null);
+let query = '', cat = null, openId = null, showAll = false, confirmNewDay = false;
+const qtyText = {};
+
+function loadJSON(key, fallback){
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch(e){ return fallback; }
+}
+function saveJSON(key, value){
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){}
+}
+function loadDay(){
+  const d = loadJSON(DAY_KEY, null);
+  if (d && d.date && Array.isArray(d.items)) return d;
+  return {date: todayStr(), items: []};
+}
+function saveDay(){ saveJSON(DAY_KEY, day); }
+
+/* ===== الحسابات ===== */
+function totals(){
+  let kcal = 0, p = 0, f = 0, c = 0;
+  for (const it of day.items){
+    const food = byId.get(it.foodId);
+    if (!food) continue;
+    const s = scaleOf(food, it.qty);
+    kcal += food.kcal * s; p += food.p * s; f += food.f * s; c += food.c * s;
+  }
+  return {kcal, p, f, c};
+}
+
+function results(){
+  const tokens = normalizeAr(query).split(/\s+/).filter(Boolean);
+  let list = FOODS;
+  if (cat) list = list.filter(f => f.cat === cat);
+  if (tokens.length){
+    const scored = [];
+    for (const f of list){
+      let ok = true, score = 0;
+      for (const t of tokens){
+        const tn = normalizeAr(f.name);
+        if (tn.startsWith(t)) score += 3;
+        else if (tn.includes(t)) score += 1;
+        else if (normalizeAr(f.q).includes(t)) score += 0.5;
+        else { ok = false; break; }
+      }
+      if (ok) scored.push({f, s: score});
+    }
+    scored.sort((a, b) => b.s - a.s);
+    list = scored.map(x => x.f);
+  }
+  return list;
+}
+
+/* ===== الرسم ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+function renderHeader(){
+  const d = new Date(day.date + 'T12:00:00');
+  $('todayLabel').textContent = dateAr(day.date);
+}
+
+function renderTotals(){
+  const t = totals();
+  $('totKcal').textContent = nf0.format(t.kcal);
+  $('totP').textContent = nf1.format(t.p);
+  $('totF').textContent = nf1.format(t.f);
+  $('totC').textContent = nf1.format(t.c);
+  $('totMeta').textContent = dateAr(day.date) + ' · ' + nf0.format(day.items.length) + ' صنف مسجل';
+  $('barKcal').textContent = nf0.format(t.kcal);
+  $('barP').textContent = nf1.format(t.p);
+  $('barF').textContent = nf1.format(t.f);
+  $('barC').textContent = nf1.format(t.c);
+
+  const isToday = day.date === todayStr();
+  const wrap = $('dayActions');
+  if (confirmNewDay){
+    wrap.innerHTML =
+      '<div class="callout warn">' +
+        '<h3>بدء يوم جديد؟</h3>' +
+        '<p>هيتحفظ إجمالي ' + esc(dateAr(day.date)) + ' (' + nf0.format(t.kcal) + ' سعر، ' + nf0.format(day.items.length) + ' صنف) كآخر يوم، والسجل هيفضى.</p>' +
+        '<div class="actions">' +
+          '<button class="btn warn" data-act="newday-confirm">ابدأ يوم جديد</button>' +
+          '<button class="btn ghost" data-act="newday-cancel">إلغاء</button>' +
+        '</div>' +
+      '</div>';
+  } else if (!isToday && day.items.length > 0){
+    wrap.innerHTML =
+      '<div class="callout">' +
+        '<h3>السجل ليوم قديم</h3>' +
+        '<p>السجل الحالي ليوم ' + esc(dateAr(day.date)) + '. تقدر تكمل عليه أو تبدأ يوم جديد.</p>' +
+        '<div class="actions">' +
+          '<button class="btn ghost" data-act="newday-ask">ابدأ يوم جديد</button>' +
+        '</div>' +
+      '</div>';
+  } else if (day.items.length > 0){
+    wrap.innerHTML = '<div class="actions" style="margin-top:10px"><button class="btn ghost" data-act="newday-ask">يوم جديد</button></div>';
+  } else {
+    wrap.innerHTML = '';
+  }
+
+  $('lastDay').textContent = lastDay
+    ? 'آخر يوم محفوظ (' + dateAr(lastDay.date) + '): ' + nf0.format(lastDay.kcal) + ' سعر · بروتين ' + nf1.format(lastDay.p) + ' · دهون ' + nf1.format(lastDay.f) + ' · كرب صافي ' + nf1.format(lastDay.c)
+    : '';
+}
+
+function renderChips(){
+  const el = $('chips');
+  const parts = ['<button class="chip' + (cat === null ? ' on' : '') + '" data-cat="">الكل</button>'];
+  for (const c of CATS){
+    parts.push('<button class="chip' + (cat === c ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>');
+  }
+  el.innerHTML = parts.join('');
+}
+
+function renderResults(){
+  const list = results();
+  const shown = showAll ? list : list.slice(0, 20);
+  const el = $('results');
+
+  if (list.length === 0){
+    el.innerHTML = '<div class="empty">مفيش صنف بالاسم ده. جرب كلمة تانية (مثلا: عيش، فراخ، تونه).</div>';
+    $('moreWrap').innerHTML = '';
+    return;
+  }
+
+  el.innerHTML = shown.map(food => {
+    const b = basisOf(food);
+    const open = openId === food.id;
+    const def = b.mode === 'count' ? '1' : '100';
+    const cur = qtyText[food.id] !== undefined ? qtyText[food.id] : def;
+    const qty = parseNum(cur === '' ? def : cur);
+    const s = scaleOf(food, qty);
+    let html = '<div class="item' + (open ? ' open' : '') + '">' +
+      '<button class="item-head" data-open="' + food.id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="item-name">' + esc(food.name) + '</span>' +
+        (food.aliasOf ? '<span class="item-alias">نفس قيم: ' + esc(food.aliasOf) + '</span>' : '') +
+        '<span class="item-meta">' + esc(food.cat) + ' · ' + perBaseLabel(food) + '</span>' +
+      '</button>';
+    if (open){
+      html += '<div class="item-body">' +
+        '<div class="item-per">' + perBaseLabel(food) + ' · بروتين ' + nf1.format(food.p) + ' · دهون ' + nf1.format(food.f) + ' · كرب صافي ' + nf1.format(food.c) + '</div>' +
+        '<div class="qty-row">' +
+          '<label for="qty-' + food.id + '">الكمية (' + b.unit + ')</label>' +
+          '<input class="qty" id="qty-' + food.id + '" data-qty="' + food.id + '" type="text" inputmode="decimal" value="' + esc(cur) + '" aria-label="الكمية بال' + b.unit + '">' +
+        '</div>' +
+        '<div class="quick">' +
+          (b.mode === 'count' ? [1,2,3,4] : [50,100,150,200,250]).map(q =>
+            '<button class="chip" data-quick="' + food.id + '" data-val="' + q + '">' + nf0.format(q) + '</button>').join('') +
+        '</div>' +
+        '<div class="calc" id="calc-' + food.id + '">' + macrosLine(food.kcal*s, food.p*s, food.f*s, food.c*s) + '</div>' +
+        '<button class="btn primary wide" data-add="' + food.id + '">أضف لليوم</button>' +
+      '</div>';
+    }
+    return html + '</div>';
+  }).join('');
+
+  $('moreWrap').innerHTML = (!showAll && list.length > 20)
+    ? '<div class="actions" style="margin-top:10px"><button class="btn ghost" data-act="showall">عرض الكل (' + nf0.format(list.length) + ')</button></div>'
+    : '';
+}
+
+function renderLog(){
+  const el = $('log');
+  if (day.items.length === 0){
+    el.innerHTML = '';
+    $('logEmpty').style.display = 'block';
+    return;
+  }
+  $('logEmpty').style.display = 'none';
+  el.innerHTML = day.items.map(it => {
+    const food = byId.get(it.foodId);
+    if (!food) return '';
+    const b = basisOf(food);
+    const s = scaleOf(food, it.qty);
+    return '<div class="log-row">' +
+      '<div class="log-info">' +
+        '<span class="log-name">' + esc(food.name) + '</span>' +
+        '<span class="log-macros">' + macrosLine(food.kcal*s, food.p*s, food.f*s, food.c*s) + '</span>' +
+      '</div>' +
+      '<div class="log-qty">' +
+        '<input class="qty" data-edit="' + esc(it.key) + '" type="text" inputmode="decimal" value="' + it.qty + '" aria-label="كمية ' + esc(food.name) + ' بال' + b.unit + '">' +
+        '<span class="log-unit">' + b.unit + '</span>' +
+      '</div>' +
+      '<button class="del" data-del="' + esc(it.key) + '" aria-label="احذف ' + esc(food.name) + '">✕</button>' +
+    '</div>';
+  }).join('');
+}
+
+function renderAll(){ renderHeader(); renderTotals(); renderChips(); renderResults(); renderLog(); }
+
+/* ===== الأفعال ===== */
+function addItem(foodId){
+  const f = byId.get(foodId);
+  if (!f) return;
+  const target = f.aliasOf ? (byName.get(f.aliasOf) || f) : f;
+  const b = basisOf(target);
+  const raw = qtyText[f.id];
+  const qty = (raw !== undefined && raw !== '') ? parseNum(raw) : (b.mode === 'count' ? 1 : 100);
+  if (qty <= 0) return;
+  if (day.date !== todayStr()) day = {date: todayStr(), items: []};
+  day.items = day.items.concat([{key: Date.now() + '-' + target.id, foodId: target.id, qty: qty}]);
+  saveDay();
+  qtyText[f.id] = '';
+  openId = null;
+  renderAll();
+}
+
+function updateQty(key, qty){
+  day.items = day.items.map(it => it.key === key ? {key: it.key, foodId: it.foodId, qty: qty} : it);
+  saveDay();
+  renderTotals(); renderLog();
+}
+
+function removeItem(key){
+  day.items = day.items.filter(it => it.key !== key);
+  saveDay();
+  renderAll();
+}
+
+function startNewDay(){
+  const t = totals();
+  if (day.items.length > 0){
+    lastDay = {date: day.date, kcal: t.kcal, p: t.p, f: t.f, c: t.c, count: day.items.length};
+    saveJSON(LAST_KEY, lastDay);
+  }
+  day = {date: todayStr(), items: []};
+  saveDay();
+  confirmNewDay = false;
+  renderAll();
+}
+
+/* ===== الأحداث ===== */
+$('q').addEventListener('input', e => { query = e.target.value; showAll = false; renderResults(); });
+
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]');
+  if (!b) return;
+  const v = b.getAttribute('data-cat');
+  cat = v === '' ? null : (cat === v ? null : v);
+  showAll = false;
+  renderChips(); renderResults();
+});
+
+$('results').addEventListener('click', e => {
+  const quick = e.target.closest('[data-quick]');
+  if (quick){
+    const id = Number(quick.getAttribute('data-quick'));
+    const val = quick.getAttribute('data-val');
+    qtyText[id] = val;
+    const food = byId.get(id);
+    const input = document.getElementById('qty-' + id);
+    if (input) input.value = val;
+    const calc = document.getElementById('calc-' + id);
+    if (calc && food){
+      const s = scaleOf(food, parseNum(val));
+      calc.textContent = macrosLine(food.kcal*s, food.p*s, food.f*s, food.c*s);
+    }
+    return;
+  }
+  const add = e.target.closest('[data-add]');
+  if (add){ addItem(Number(add.getAttribute('data-add'))); return; }
+  const head = e.target.closest('[data-open]');
+  if (head){
+    const id = Number(head.getAttribute('data-open'));
+    openId = openId === id ? null : id;
+    renderResults();
+  }
+});
+
+$('results').addEventListener('input', e => {
+  const inp = e.target.closest('[data-qty]');
+  if (!inp) return;
+  const id = Number(inp.getAttribute('data-qty'));
+  qtyText[id] = inp.value;
+  const food = byId.get(id);
+  const calc = document.getElementById('calc-' + id);
+  if (calc && food){
+    const b = basisOf(food);
+    const q = inp.value === '' ? (b.mode === 'count' ? 1 : 100) : parseNum(inp.value);
+    const s = scaleOf(food, q);
+    calc.textContent = macrosLine(food.kcal*s, food.p*s, food.f*s, food.c*s);
+  }
+});
+
+$('moreWrap').addEventListener('click', e => {
+  if (e.target.closest('[data-act="showall"]')){ showAll = true; renderResults(); }
+});
+
+$('dayActions').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.getAttribute('data-act');
+  if (act === 'newday-ask'){ confirmNewDay = true; renderTotals(); }
+  else if (act === 'newday-cancel'){ confirmNewDay = false; renderTotals(); }
+  else if (act === 'newday-confirm'){ startNewDay(); }
+});
+
+$('log').addEventListener('change', e => {
+  const inp = e.target.closest('[data-edit]');
+  if (!inp) return;
+  const key = inp.getAttribute('data-edit');
+  const q = parseNum(inp.value);
+  if (q <= 0){ renderLog(); return; }
+  updateQty(key, q);
+});
+
+$('log').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]');
+  if (!b) return;
+  removeItem(b.getAttribute('data-del'));
+});
+
+/* لو اليوم اتغيّر والسجل ليوم قديم، نعرضه زي ما هو لحد ما يبدأ يوم جديد */
+renderAll();
+
+/* أوفلاين: تسجيل service worker (بيتجاهل الفشل بهدوء لو المتصفح مش داعم) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
