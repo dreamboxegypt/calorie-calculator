@@ -148,15 +148,107 @@
     .totals-kcal{font-size:38px}
     .bar-macros{display:none}
   }
+
+  /* ===== v2: الوجبات + التقويم + التقارير ===== */
+  section{scroll-margin-top:76px}
+
+  .date-btn{
+    margin-top:3px;display:inline-flex;align-items:center;gap:5px;
+    background:none;border:0;padding:0;color:var(--teal);
+    font:inherit;font-size:12.5px;cursor:pointer;text-align:start;
+  }
+  .date-btn svg{width:13px;height:13px;flex:0 0 auto}
+
+  .sec-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .sec-row h2.sec{margin:0}
+  .linkbtn{background:none;border:0;color:var(--ink-2);font:inherit;font-size:12.5px;cursor:pointer;padding:8px 2px;min-height:36px}
+
+  /* اختيار الوجبة وقت الإضافة */
+  .meal-pick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+  .meal-pick .mp-label{font-size:12.5px;color:var(--ink-2)}
+  .meal-pick button{
+    min-height:38px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer;
+  }
+  .meal-pick button.on{background:var(--teal);border-color:var(--teal);color:#06231e;font-weight:700}
+
+  /* سجل مقسّم على الوجبات */
+  .meal{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .meal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;background:var(--card-2);border-bottom:1px solid var(--line)}
+  .meal-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+  .meal-ico{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:var(--teal-dim)}
+  .meal-sub{font-size:11.5px;color:var(--ink-2);text-align:end;line-height:1.4}
+  .meal-sub b{display:block;font-size:14.5px;color:var(--ink);font-weight:700}
+  .meal-body{padding:9px 11px 11px;display:flex;flex-direction:column;gap:8px}
+  .meal-empty{font-size:12.5px;color:var(--ink-3);padding:3px 2px}
+  .log-row{flex-wrap:wrap}
+  .log-move{width:100%;display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+  .log-move select{
+    background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink-2);
+    font:inherit;font-size:12px;padding:4px 8px;min-height:32px;
+  }
+
+  /* التقويم */
+  .cal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .cal-title{font-size:14px;font-weight:700}
+  .navbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+  .cal-mode{display:flex;gap:6px;margin-bottom:10px}
+  .cal-mode button{
+    flex:1;min-height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;
+    color:var(--ink-2);font:inherit;font-size:12.5px;cursor:pointer;
+  }
+  .cal-mode button.on{background:var(--teal-dim);border-color:var(--teal);color:var(--teal);font-weight:700}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal-dow{text-align:center;font-size:10.5px;color:var(--ink-3);padding:0 0 4px}
+  .cal-cell{
+    min-height:46px;padding:3px 0;border:1px solid transparent;border-radius:10px;
+    background:var(--card-2);color:var(--ink);font:inherit;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+  }
+  .cal-cell.pad{background:transparent;border:0;pointer-events:none}
+  .cal-cell .d{font-size:13px;font-weight:600;line-height:1.1}
+  .cal-cell .k{font-size:9.5px;font-weight:700;color:var(--teal);line-height:1.1}
+  .cal-cell.future .d{color:var(--ink-3)}
+  .cal-cell.today{box-shadow:inset 0 0 0 1.5px var(--teal)}
+  .cal-cell.sel{background:var(--teal);color:#06231e}
+  .cal-cell.sel .k{color:#06231e}
+  .cal-cell.inrange{background:var(--teal-dim);box-shadow:inset 0 0 0 1px #1f5c51}
+  .range-hint{margin-top:8px;font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+  /* التقرير */
+  .report{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .report h3{margin:0 0 4px;font-size:14.5px}
+  .r-sub{font-size:12px;color:var(--ink-2);margin-bottom:10px}
+  .r-total{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+  .r-total b{font-size:32px;font-weight:800;color:var(--teal);line-height:1}
+  .r-total span{font-size:12px;color:var(--ink-2)}
+  .r-macros{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-bottom:6px}
+  .r-macros b{color:var(--ink);font-size:13px}
+  .r-meal{padding:9px 0;border-top:1px solid var(--line)}
+  .r-meal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+  .r-meal-name{font-weight:600}
+  .r-meal-kcal{color:var(--ink-2);font-size:12.5px}
+  .r-bar{height:5px;border-radius:99px;background:var(--card-2);margin-top:6px;overflow:hidden}
+  .r-bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+  .r-meal-macros{font-size:11px;color:var(--ink-3);margin-top:4px}
+  .r-avg{padding:10px 0;border-top:1px solid var(--line)}
+  .r-empty{font-size:13px;color:var(--ink-3)}
+  .r-jump{margin-top:12px}
+
 </style>
 </head>
+
 <body>
 
 <header class="top">
   <div class="wrap top-row">
     <div class="brand">
       <b>حاسبة سعراتي</b>
-      <span id="todayLabel">—</span>
+      <button class="date-btn" id="dateBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        <span id="dateLabel">—</span>
+      </button>
     </div>
     <div class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="#06231e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -183,17 +275,18 @@
       <div class="totals-meta" id="totMeta">—</div>
     </div>
     <div id="dayActions"></div>
-    <div class="caption" id="lastDay"></div>
   </section>
 
   <section aria-labelledby="addHead">
     <h2 class="sec" id="addHead">أضف صنف</h2>
+    <div class="caption" id="addNote" style="margin:-8px 0 0"></div>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
       </svg>
       <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث بالاسم: عيش، فراخ، تونه…" aria-label="ابحث بالاسم">
     </div>
+    <div class="meal-pick" id="mealPick" role="group" aria-label="الوجبة اللي هيتضاف عليها"></div>
     <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
     <div class="list" id="results" aria-live="polite"></div>
     <div id="moreWrap"></div>
@@ -201,12 +294,39 @@
 
   <section aria-labelledby="logHead">
     <h2 class="sec" id="logHead">سجل اليوم</h2>
-    <div class="log" id="log"></div>
-    <div id="logEmpty" class="empty">لسه مفيش أصناف النهاردة. دور فوق وضيف أول صنف.</div>
+    <div id="meals"></div>
+  </section>
+
+  <section aria-labelledby="calHead">
+    <div class="sec-row">
+      <h2 class="sec" id="calHead">التقويم</h2>
+      <button class="linkbtn" id="calToggle" type="button" aria-expanded="true">إخفاء</button>
+    </div>
+    <div id="calWrap">
+      <div class="cal">
+        <div class="cal-head">
+          <button class="navbtn" id="calPrev" type="button" aria-label="الشهر السابق">›</button>
+          <div class="cal-title" id="calTitle">—</div>
+          <button class="navbtn" id="calNext" type="button" aria-label="الشهر التالي">‹</button>
+        </div>
+        <div class="cal-mode">
+          <button type="button" id="modeDay">يوم واحد</button>
+          <button type="button" id="modeRange">فترة</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="caption" id="calSummary"></div>
+        <div class="range-hint" id="rangeHint"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reportHead">
+    <h2 class="sec" id="reportHead">التقرير</h2>
+    <div id="report"></div>
   </section>
 
   <footer>
-    القيم من ملف ثوابت الأكل (٢ ديسمبر ٢٠٢٦) — ١٣٢ صنف. السجل محفوظ على جهازك فقط، ومش بيتبعت لأي مكان.
+    القيم من ملف ثوابت الأكل (٢ ديسمبر ٢٠٢٦) — ١٣٢ صنف. السجل والتقويم محفوظين على جهازك فقط، ومش بيتبعتوا لأي مكان.
   </footer>
 </main>
 
@@ -271,14 +391,6 @@ function scaleOf(food, qty){
   return b.mode === 'count' ? qty : qty / b.base;
 }
 
-function todayStr(){
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
-function dateAr(iso){
-  const d = new Date(iso + 'T12:00:00');
-  return d.toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
-}
 function perBaseLabel(food){
   const b = basisOf(food);
   if (b.mode === 'count'){
@@ -291,14 +403,50 @@ function macrosLine(kcal, p, f, c){
   return nf0.format(kcal) + ' سعر · بروتين ' + nf1.format(p) + ' · دهون ' + nf1.format(f) + ' · كرب صافي ' + nf1.format(c);
 }
 
-/* ===== الحالة ===== */
-const DAY_KEY = 's7r.day.v1';
-const LAST_KEY = 's7r.lastday.v1';
+/* ===== الوجبات ===== */
+const MEALS = [
+  {id:'breakfast', name:'فطار', to:'للفطار', ico:'☕', dim:'#3a2f14'},
+  {id:'lunch',     name:'غداء', to:'للغداء', ico:'🍽', dim:'#173f39'},
+  {id:'dinner',    name:'عشاء', to:'للعشاء', ico:'🌙', dim:'#1d2440'},
+  {id:'snack',     name:'سناك', to:'للسناك', ico:'🍎', dim:'#3a1f1d'}
+];
+const MEAL_BY_ID = {};
+for (const m of MEALS) MEAL_BY_ID[m.id] = m;
 
-let day = loadDay();
-let lastDay = loadJSON(LAST_KEY, null);
-let query = '', cat = null, openId = null, showAll = false, confirmNewDay = false;
-const qtyText = {};
+/* ===== التواريخ ===== */
+function pad2(n){ return String(n).padStart(2, '0'); }
+function isoOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function todayStr(){ return isoOf(new Date()); }
+function dateAr(iso){
+  return new Date(iso + 'T12:00:00').toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
+}
+function shortDateAr(iso){
+  return new Date(iso + 'T12:00:00').toLocaleDateString('ar-EG', {day:'numeric', month:'long'});
+}
+function monthAr(y, m){
+  return new Date(y, m, 1).toLocaleDateString('ar-EG', {month:'long', year:'numeric'});
+}
+function defaultMeal(){
+  const h = new Date().getHours();
+  if (h < 11) return 'breakfast';
+  if (h < 16) return 'lunch';
+  if (h < 22) return 'dinner';
+  return 'snack';
+}
+function rangeDates(a, b){
+  const out = [];
+  const d = new Date(a + 'T12:00:00');
+  const end = new Date(b + 'T12:00:00');
+  let guard = 0;
+  while (d <= end && guard < 400){ out.push(isoOf(d)); d.setDate(d.getDate() + 1); guard++; }
+  return out;
+}
+
+/* ===== التخزين: كل يوم لوحده ===== */
+const DAYS_KEY = 's7r.days.v2';
+const CALOPEN_KEY = 's7r.calopen.v1';
+const OLD_DAY_KEY = 's7r.day.v1';
+const OLD_LAST_KEY = 's7r.lastday.v1';
 
 function loadJSON(key, fallback){
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
@@ -307,23 +455,69 @@ function loadJSON(key, fallback){
 function saveJSON(key, value){
   try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){}
 }
-function loadDay(){
-  const d = loadJSON(DAY_KEY, null);
-  if (d && d.date && Array.isArray(d.items)) return d;
-  return {date: todayStr(), items: []};
+
+let days = loadDays();
+
+function loadDays(){
+  const d = loadJSON(DAYS_KEY, null);
+  if (d && typeof d === 'object' && !Array.isArray(d)) return d;
+  return {};
 }
-function saveDay(){ saveJSON(DAY_KEY, day); }
+function saveDays(){ saveJSON(DAYS_KEY, days); }
+
+function dayItems(date){
+  const d = days[date];
+  return (d && Array.isArray(d.items)) ? d.items : [];
+}
+function setDayItems(date, items){
+  if (items && items.length) days[date] = {items: items};
+  else delete days[date];
+  saveDays();
+}
+
+/* ترحيل السجل القديم (يوم واحد) للتخزين الجديد */
+(function migrateV1(){
+  const old = loadJSON(OLD_DAY_KEY, null);
+  if (old && old.date && Array.isArray(old.items) && old.items.length && dayItems(old.date).length === 0){
+    days[old.date] = {items: old.items.map((it, i) => ({
+      key: 'm' + i + '-' + it.foodId,
+      foodId: it.foodId,
+      qty: it.qty,
+      meal: MEAL_BY_ID[it.meal] ? it.meal : 'lunch'
+    }))};
+    saveDays();
+  }
+  try { localStorage.removeItem(OLD_DAY_KEY); localStorage.removeItem(OLD_LAST_KEY); } catch(e){}
+})();
+
+/* ===== الحالة ===== */
+let selDate = todayStr();
+let lastToday = selDate;
+let addMeal = defaultMeal();
+let calOpen = loadJSON(CALOPEN_KEY, true) !== false;
+let calMode = 'day';
+let rangeStart = null, rangeEnd = null;
+let confirmClear = false;
+let query = '', cat = null, openId = null, showAll = false;
+const qtyText = {};
+let calY = new Date().getFullYear();
+let calM = new Date().getMonth();
 
 /* ===== الحسابات ===== */
-function totals(){
+function mealOf(it){ return MEAL_BY_ID[it.meal] ? it.meal : 'lunch'; }
+
+function totalsFor(items){
   let kcal = 0, p = 0, f = 0, c = 0;
-  for (const it of day.items){
+  for (const it of items || []){
     const food = byId.get(it.foodId);
     if (!food) continue;
     const s = scaleOf(food, it.qty);
     kcal += food.kcal * s; p += food.p * s; f += food.f * s; c += food.c * s;
   }
   return {kcal, p, f, c};
+}
+function mealTotals(items, meal){
+  return totalsFor((items || []).filter(it => mealOf(it) === meal));
 }
 
 function results(){
@@ -352,54 +546,57 @@ function results(){
 /* ===== الرسم ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const bare = n => nf0.format(n).replace(/[\u066C,]/g, '');
 
 function renderHeader(){
-  const d = new Date(day.date + 'T12:00:00');
-  $('todayLabel').textContent = dateAr(day.date);
+  const isToday = selDate === todayStr();
+  $('dateLabel').textContent = (isToday ? 'النهاردة · ' : '') + dateAr(selDate);
+  $('dateBtn').setAttribute('aria-label', 'افتح التقويم — ' + dateAr(selDate));
 }
 
 function renderTotals(){
-  const t = totals();
-  $('totKcal').textContent = nf0.format(t.kcal);
+  const items = dayItems(selDate);
+  const t = totalsFor(items);
+  const isToday = selDate === todayStr();
+  $('totalsHead').textContent = isToday ? 'مجموع اليوم' : 'مجموع يوم ' + shortDateAr(selDate);
+  $('logHead').textContent = isToday ? 'سجل اليوم' : 'سجل يوم ' + shortDateAr(selDate);
+  $('totKcal').textContent = nf0.format(Math.round(t.kcal));
   $('totP').textContent = nf1.format(t.p);
   $('totF').textContent = nf1.format(t.f);
   $('totC').textContent = nf1.format(t.c);
-  $('totMeta').textContent = dateAr(day.date) + ' · ' + nf0.format(day.items.length) + ' صنف مسجل';
-  $('barKcal').textContent = nf0.format(t.kcal);
+  $('totMeta').textContent = dateAr(selDate) + ' · ' + nf0.format(items.length) + ' صنف مسجل';
+  $('barKcal').textContent = nf0.format(Math.round(t.kcal));
   $('barP').textContent = nf1.format(t.p);
   $('barF').textContent = nf1.format(t.f);
   $('barC').textContent = nf1.format(t.c);
+}
 
-  const isToday = day.date === todayStr();
+function renderDayActions(){
+  const items = dayItems(selDate);
+  const isToday = selDate === todayStr();
   const wrap = $('dayActions');
-  if (confirmNewDay){
+  if (confirmClear){
+    const t = totalsFor(items);
     wrap.innerHTML =
       '<div class="callout warn">' +
-        '<h3>بدء يوم جديد؟</h3>' +
-        '<p>هيتحفظ إجمالي ' + esc(dateAr(day.date)) + ' (' + nf0.format(t.kcal) + ' سعر، ' + nf0.format(day.items.length) + ' صنف) كآخر يوم، والسجل هيفضى.</p>' +
+        '<h3>مسح سجل يوم ' + esc(shortDateAr(selDate)) + '؟</h3>' +
+        '<p>هيتشال ' + nf0.format(items.length) + ' صنف (' + nf0.format(Math.round(t.kcal)) + ' سعر) من السجل، ومش هينفع نرجعه.</p>' +
         '<div class="actions">' +
-          '<button class="btn warn" data-act="newday-confirm">ابدأ يوم جديد</button>' +
-          '<button class="btn ghost" data-act="newday-cancel">إلغاء</button>' +
+          '<button class="btn warn" data-act="clear-confirm">امسح</button>' +
+          '<button class="btn ghost" data-act="clear-cancel">إلغاء</button>' +
         '</div>' +
       '</div>';
-  } else if (!isToday && day.items.length > 0){
-    wrap.innerHTML =
-      '<div class="callout">' +
-        '<h3>السجل ليوم قديم</h3>' +
-        '<p>السجل الحالي ليوم ' + esc(dateAr(day.date)) + '. تقدر تكمل عليه أو تبدأ يوم جديد.</p>' +
-        '<div class="actions">' +
-          '<button class="btn ghost" data-act="newday-ask">ابدأ يوم جديد</button>' +
-        '</div>' +
-      '</div>';
-  } else if (day.items.length > 0){
-    wrap.innerHTML = '<div class="actions" style="margin-top:10px"><button class="btn ghost" data-act="newday-ask">يوم جديد</button></div>';
-  } else {
-    wrap.innerHTML = '';
+    return;
   }
+  const btns = [];
+  if (!isToday) btns.push('<button class="btn ghost" data-act="today">ارجع للنهاردة</button>');
+  if (items.length) btns.push('<button class="btn ghost" data-act="clear-ask">مسح سجل اليوم</button>');
+  wrap.innerHTML = btns.length ? '<div class="actions" style="margin-top:10px">' + btns.join('') + '</div>' : '';
+}
 
-  $('lastDay').textContent = lastDay
-    ? 'آخر يوم محفوظ (' + dateAr(lastDay.date) + '): ' + nf0.format(lastDay.kcal) + ' سعر · بروتين ' + nf1.format(lastDay.p) + ' · دهون ' + nf1.format(lastDay.f) + ' · كرب صافي ' + nf1.format(lastDay.c)
-    : '';
+function renderMealPick(){
+  $('mealPick').innerHTML = '<span class="mp-label">هيتضاف على:</span>' +
+    MEALS.map(m => '<button type="button" class="' + (addMeal === m.id ? 'on' : '') + '" data-mp="' + m.id + '">' + esc(m.name) + '</button>').join('');
 }
 
 function renderChips(){
@@ -411,10 +608,17 @@ function renderChips(){
   el.innerHTML = parts.join('');
 }
 
+function renderAddNote(){
+  $('addNote').textContent = (selDate === todayStr())
+    ? ''
+    : 'بتضيف على يوم ' + dateAr(selDate) + ' — السجل اللي فوق بيخص اليوم ده.';
+}
+
 function renderResults(){
   const list = results();
   const shown = showAll ? list : list.slice(0, 20);
   const el = $('results');
+  const mealName = MEAL_BY_ID[addMeal].to;
 
   if (list.length === 0){
     el.innerHTML = '<div class="empty">مفيش صنف بالاسم ده. جرب كلمة تانية (مثلا: عيش، فراخ، تونه).</div>';
@@ -447,7 +651,7 @@ function renderResults(){
             '<button class="chip" data-quick="' + food.id + '" data-val="' + q + '">' + nf0.format(q) + '</button>').join('') +
         '</div>' +
         '<div class="calc" id="calc-' + food.id + '">' + macrosLine(food.kcal*s, food.p*s, food.f*s, food.c*s) + '</div>' +
-        '<button class="btn primary wide" data-add="' + food.id + '">أضف لليوم</button>' +
+        '<button class="btn primary wide" data-add="' + food.id + '">أضف ' + mealName + '</button>' +
       '</div>';
     }
     return html + '</div>';
@@ -458,36 +662,190 @@ function renderResults(){
     : '';
 }
 
+function mealSelect(key, cur){
+  return '<select data-move="' + esc(key) + '" aria-label="انقل الصنف لوجبة تانية">' +
+    MEALS.map(m => '<option value="' + m.id + '"' + (m.id === cur ? ' selected' : '') + '>' + esc(m.name) + '</option>').join('') +
+    '</select>';
+}
+
 function renderLog(){
-  const el = $('log');
-  if (day.items.length === 0){
-    el.innerHTML = '';
-    $('logEmpty').style.display = 'block';
-    return;
-  }
-  $('logEmpty').style.display = 'none';
-  el.innerHTML = day.items.map(it => {
-    const food = byId.get(it.foodId);
-    if (!food) return '';
-    const b = basisOf(food);
-    const s = scaleOf(food, it.qty);
-    return '<div class="log-row">' +
-      '<div class="log-info">' +
-        '<span class="log-name">' + esc(food.name) + '</span>' +
-        '<span class="log-macros">' + macrosLine(food.kcal*s, food.p*s, food.f*s, food.c*s) + '</span>' +
+  const items = dayItems(selDate);
+  $('meals').innerHTML = MEALS.map(m => {
+    const mt = mealTotals(items, m.id);
+    const rows = items.filter(it => mealOf(it) === m.id);
+    const body = rows.length ? rows.map(it => {
+      const food = byId.get(it.foodId);
+      if (!food) return '';
+      const b = basisOf(food);
+      const s = scaleOf(food, it.qty);
+      return '<div class="log-row">' +
+        '<div class="log-info">' +
+          '<span class="log-name">' + esc(food.name) + '</span>' +
+          '<span class="log-macros">' + macrosLine(food.kcal*s, food.p*s, food.f*s, food.c*s) + '</span>' +
+        '</div>' +
+        '<div class="log-qty">' +
+          '<input class="qty" data-edit="' + esc(it.key) + '" type="text" inputmode="decimal" value="' + it.qty + '" aria-label="كمية ' + esc(food.name) + ' بال' + b.unit + '">' +
+          '<span class="log-unit">' + b.unit + '</span>' +
+        '</div>' +
+        '<button class="del" data-del="' + esc(it.key) + '" aria-label="احذف ' + esc(food.name) + '">✕</button>' +
+        '<div class="log-move"><label>الوجبة</label>' + mealSelect(it.key, m.id) + '</div>' +
+      '</div>';
+    }).join('') : '<div class="meal-empty">مفيش أصناف في ' + esc(m.name) + ' لسه.</div>';
+    return '<div class="meal">' +
+      '<div class="meal-head">' +
+        '<div class="meal-title"><span class="meal-ico" style="background:' + m.dim + '">' + m.ico + '</span>' + esc(m.name) + '</div>' +
+        '<div class="meal-sub"><b>' + nf0.format(Math.round(mt.kcal)) + ' سعر</b>بروتين ' + nf1.format(mt.p) + ' · دهون ' + nf1.format(mt.f) + ' · كرب ' + nf1.format(mt.c) + '</div>' +
       '</div>' +
-      '<div class="log-qty">' +
-        '<input class="qty" data-edit="' + esc(it.key) + '" type="text" inputmode="decimal" value="' + it.qty + '" aria-label="كمية ' + esc(food.name) + ' بال' + b.unit + '">' +
-        '<span class="log-unit">' + b.unit + '</span>' +
-      '</div>' +
-      '<button class="del" data-del="' + esc(it.key) + '" aria-label="احذف ' + esc(food.name) + '">✕</button>' +
+      '<div class="meal-body">' + body + '</div>' +
     '</div>';
   }).join('');
 }
 
-function renderAll(){ renderHeader(); renderTotals(); renderChips(); renderResults(); renderLog(); }
+function renderCal(){
+  $('calWrap').style.display = calOpen ? 'block' : 'none';
+  $('calToggle').textContent = calOpen ? 'إخفاء' : 'إظهار';
+  $('calToggle').setAttribute('aria-expanded', calOpen ? 'true' : 'false');
+  $('modeDay').classList.toggle('on', calMode === 'day');
+  $('modeRange').classList.toggle('on', calMode === 'range');
+  if (!calOpen) return;
+
+  $('calTitle').textContent = monthAr(calY, calM);
+  const dim = new Date(calY, calM + 1, 0).getDate();
+  const offset = (new Date(calY, calM, 1).getDay() + 1) % 7; /* السبت أول الأسبوع */
+  const dows = ['سبت','أحد','اتنين','تلات','أربع','خميس','جمعة'];
+  const t = todayStr();
+  const cells = dows.map(d => '<div class="cal-dow">' + d + '</div>');
+  for (let i = 0; i < offset; i++) cells.push('<div class="cal-cell pad"></div>');
+  let logged = 0, sum = 0;
+
+  for (let d = 1; d <= dim; d++){
+    const iso = calY + '-' + pad2(calM + 1) + '-' + pad2(d);
+    const items = dayItems(iso);
+    const k = items.length ? totalsFor(items).kcal : 0;
+    if (items.length){ logged++; sum += k; }
+    const cls = ['cal-cell'];
+    if (iso > t) cls.push('future');
+    if (iso === t) cls.push('today');
+    if (calMode === 'range'){
+      if (rangeStart && !rangeEnd && iso === rangeStart) cls.push('sel');
+      if (rangeStart && rangeEnd){
+        const lo = rangeStart < rangeEnd ? rangeStart : rangeEnd;
+        const hi = rangeStart < rangeEnd ? rangeEnd : rangeStart;
+        if (iso === lo || iso === hi) cls.push('sel');
+        else if (iso > lo && iso < hi) cls.push('inrange');
+      }
+    } else if (iso === selDate){
+      cls.push('sel');
+    }
+    cells.push('<button type="button" class="' + cls.join(' ') + '" data-day="' + iso + '" aria-label="' + esc(dateAr(iso)) + (items.length ? ' — ' + nf0.format(Math.round(k)) + ' سعر' : ' — مفيش سجل') + '">' +
+      '<span class="d">' + nf0.format(d) + '</span>' +
+      (items.length ? '<span class="k">' + bare(Math.round(k)) + '</span>' : '') +
+    '</button>');
+  }
+  $('calGrid').innerHTML = cells.join('');
+  $('calSummary').textContent = logged
+    ? nf0.format(logged) + ' يوم مسجل الشهر ده · إجمالي ' + nf0.format(Math.round(sum)) + ' سعر · متوسط ' + nf0.format(Math.round(sum / logged)) + ' سعر لليوم'
+    : 'مفيش أيام مسجلة الشهر ده لسه.';
+
+  const hint = $('rangeHint');
+  if (calMode !== 'range') hint.innerHTML = '';
+  else if (!rangeStart) hint.innerHTML = '<span>اضغط أول يوم في الفترة.</span>';
+  else if (!rangeEnd) hint.innerHTML = '<span>من ' + esc(shortDateAr(rangeStart)) + ' — اضغط آخر يوم في الفترة.</span><button class="linkbtn" data-act="range-reset">إلغاء</button>';
+  else hint.innerHTML = '<button class="linkbtn" data-act="range-reset">مسح التحديد</button>';
+}
+
+function mealRowsHtml(perMeal, totalKcal){
+  return MEALS.map(m => {
+    const mt = perMeal[m.id];
+    const pct = totalKcal > 0 ? Math.min(100, Math.round(mt.kcal / totalKcal * 100)) : 0;
+    return '<div class="r-meal">' +
+      '<div class="r-meal-top"><span class="r-meal-name">' + esc(m.name) + '</span>' +
+        '<span class="r-meal-kcal">' + nf0.format(Math.round(mt.kcal)) + ' سعر · ' + nf0.format(pct) + '٪</span></div>' +
+      '<div class="r-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="r-meal-macros">بروتين ' + nf1.format(mt.p) + ' · دهون ' + nf1.format(mt.f) + ' · كرب صافي ' + nf1.format(mt.c) + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderReport(){
+  const el = $('report');
+  if (calMode === 'range'){ el.innerHTML = rangeReportHtml(); return; }
+
+  const items = dayItems(selDate);
+  const t = totalsFor(items);
+  const isToday = selDate === todayStr();
+  const perMeal = {};
+  for (const m of MEALS) perMeal[m.id] = mealTotals(items, m.id);
+  const activeMeals = MEALS.filter(m => items.some(it => mealOf(it) === m.id)).length;
+
+  el.innerHTML = '<div class="report">' +
+    '<h3>تقرير ' + (isToday ? 'النهاردة' : 'يوم ' + esc(shortDateAr(selDate))) + '</h3>' +
+    '<div class="r-sub">' + esc(dateAr(selDate)) + ' · ' + nf0.format(items.length) + ' صنف' + (items.length ? ' في ' + nf0.format(activeMeals) + ' وجبات' : '') + '</div>' +
+    (items.length
+      ? '<div class="r-total"><b>' + nf0.format(Math.round(t.kcal)) + '</b><span>سعر حراري</span></div>' +
+        '<div class="r-macros"><span>بروتين <b>' + nf1.format(t.p) + '</b> جم</span><span>دهون <b>' + nf1.format(t.f) + '</b> جم</span><span>كرب صافي <b>' + nf1.format(t.c) + '</b> جم</span></div>' +
+        mealRowsHtml(perMeal, t.kcal)
+      : '<div class="r-empty">مفيش أصناف في اليوم ده لسه. ضيف من فوق وهو بيتحسب هنا على طول.</div>') +
+    '</div>';
+}
+
+function rangeReportHtml(){
+  if (!rangeStart){
+    return '<div class="report"><h3>تقرير فترة</h3><div class="r-empty">اختار "فترة" في التقويم، وبعدين اضغط أول يوم وآخر يوم.</div></div>';
+  }
+  const lo = rangeEnd ? (rangeStart < rangeEnd ? rangeStart : rangeEnd) : rangeStart;
+  const hi = rangeEnd ? (rangeStart < rangeEnd ? rangeEnd : rangeStart) : rangeStart;
+  const dates = rangeDates(lo, hi);
+  const logged = dates.filter(d => dayItems(d).length);
+  const t = {kcal:0, p:0, f:0, c:0};
+  const perMeal = {};
+  for (const m of MEALS) perMeal[m.id] = {kcal:0, p:0, f:0, c:0};
+
+  for (const d of dates){
+    const it = dayItems(d);
+    if (!it.length) continue;
+    const dt = totalsFor(it);
+    t.kcal += dt.kcal; t.p += dt.p; t.f += dt.f; t.c += dt.c;
+    for (const m of MEALS){
+      const mt = mealTotals(it, m.id);
+      perMeal[m.id].kcal += mt.kcal; perMeal[m.id].p += mt.p; perMeal[m.id].f += mt.f; perMeal[m.id].c += mt.c;
+    }
+  }
+  const n = logged.length;
+  const avg = n ? {kcal: t.kcal / n, p: t.p / n, f: t.f / n, c: t.c / n} : {kcal:0, p:0, f:0, c:0};
+  const span = lo === hi ? 'يوم واحد' : nf0.format(dates.length) + ' يوم';
+
+  return '<div class="report">' +
+    '<h3>تقرير الفترة</h3>' +
+    '<div class="r-sub">' + esc(shortDateAr(lo)) + ' ← ' + esc(shortDateAr(hi)) + ' · ' + span + ' · ' + nf0.format(n) + ' منها فيها سجل</div>' +
+    (n
+      ? '<div class="r-total"><b>' + nf0.format(Math.round(t.kcal)) + '</b><span>سعر في الفترة</span></div>' +
+        '<div class="r-macros"><span>بروتين <b>' + nf1.format(t.p) + '</b> جم</span><span>دهون <b>' + nf1.format(t.f) + '</b> جم</span><span>كرب صافي <b>' + nf1.format(t.c) + '</b> جم</span></div>' +
+        '<div class="r-avg">' +
+          '<div class="r-meal-top"><span class="r-meal-name">متوسط اليوم المسجل</span><span class="r-meal-kcal">' + nf0.format(Math.round(avg.kcal)) + ' سعر</span></div>' +
+          '<div class="r-meal-macros">بروتين ' + nf1.format(avg.p) + ' · دهون ' + nf1.format(avg.f) + ' · كرب صافي ' + nf1.format(avg.c) + '</div>' +
+        '</div>' +
+        mealRowsHtml(perMeal, t.kcal)
+      : '<div class="r-empty">مفيش أيام فيها سجل في الفترة دي.</div>') +
+    '</div>';
+}
+
+function renderAll(){
+  renderHeader(); renderTotals(); renderDayActions(); renderMealPick();
+  renderAddNote(); renderChips(); renderResults(); renderLog(); renderCal(); renderReport();
+}
 
 /* ===== الأفعال ===== */
+function uid(){ return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+
+function selectDay(iso){
+  selDate = iso;
+  confirmClear = false;
+  const d = new Date(iso + 'T12:00:00');
+  calY = d.getFullYear(); calM = d.getMonth();
+  renderAll();
+}
+
 function addItem(foodId){
   const f = byId.get(foodId);
   if (!f) return;
@@ -496,40 +854,36 @@ function addItem(foodId){
   const raw = qtyText[f.id];
   const qty = (raw !== undefined && raw !== '') ? parseNum(raw) : (b.mode === 'count' ? 1 : 100);
   if (qty <= 0) return;
-  if (day.date !== todayStr()) day = {date: todayStr(), items: []};
-  day.items = day.items.concat([{key: Date.now() + '-' + target.id, foodId: target.id, qty: qty}]);
-  saveDay();
+  setDayItems(selDate, dayItems(selDate).concat([{key: uid(), foodId: target.id, qty: qty, meal: addMeal}]));
   qtyText[f.id] = '';
   openId = null;
   renderAll();
 }
 
 function updateQty(key, qty){
-  day.items = day.items.map(it => it.key === key ? {key: it.key, foodId: it.foodId, qty: qty} : it);
-  saveDay();
-  renderTotals(); renderLog();
+  setDayItems(selDate, dayItems(selDate).map(it => it.key === key ? Object.assign({}, it, {qty: qty}) : it));
+  renderTotals(); renderLog(); renderReport(); renderDayActions(); renderCal();
+}
+
+function moveItem(key, meal){
+  setDayItems(selDate, dayItems(selDate).map(it => it.key === key ? Object.assign({}, it, {meal: meal}) : it));
+  renderTotals(); renderLog(); renderReport(); renderCal();
 }
 
 function removeItem(key){
-  day.items = day.items.filter(it => it.key !== key);
-  saveDay();
-  renderAll();
-}
-
-function startNewDay(){
-  const t = totals();
-  if (day.items.length > 0){
-    lastDay = {date: day.date, kcal: t.kcal, p: t.p, f: t.f, c: t.c, count: day.items.length};
-    saveJSON(LAST_KEY, lastDay);
-  }
-  day = {date: todayStr(), items: []};
-  saveDay();
-  confirmNewDay = false;
+  setDayItems(selDate, dayItems(selDate).filter(it => it.key !== key));
   renderAll();
 }
 
 /* ===== الأحداث ===== */
 $('q').addEventListener('input', e => { query = e.target.value; showAll = false; renderResults(); });
+
+$('mealPick').addEventListener('click', e => {
+  const b = e.target.closest('[data-mp]');
+  if (!b) return;
+  addMeal = b.getAttribute('data-mp');
+  renderMealPick(); renderResults();
+});
 
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]');
@@ -589,12 +943,13 @@ $('dayActions').addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const act = b.getAttribute('data-act');
-  if (act === 'newday-ask'){ confirmNewDay = true; renderTotals(); }
-  else if (act === 'newday-cancel'){ confirmNewDay = false; renderTotals(); }
-  else if (act === 'newday-confirm'){ startNewDay(); }
+  if (act === 'today'){ selectDay(todayStr()); }
+  else if (act === 'clear-ask'){ confirmClear = true; renderDayActions(); }
+  else if (act === 'clear-cancel'){ confirmClear = false; renderDayActions(); }
+  else if (act === 'clear-confirm'){ setDayItems(selDate, []); confirmClear = false; renderAll(); }
 });
 
-$('log').addEventListener('change', e => {
+$('meals').addEventListener('change', e => {
   const inp = e.target.closest('[data-edit]');
   if (!inp) return;
   const key = inp.getAttribute('data-edit');
@@ -603,13 +958,79 @@ $('log').addEventListener('change', e => {
   updateQty(key, q);
 });
 
-$('log').addEventListener('click', e => {
+$('meals').addEventListener('change', e => {
+  const sel = e.target.closest('[data-move]');
+  if (!sel) return;
+  moveItem(sel.getAttribute('data-move'), sel.value);
+});
+
+$('meals').addEventListener('click', e => {
   const b = e.target.closest('[data-del]');
   if (!b) return;
   removeItem(b.getAttribute('data-del'));
 });
 
-/* لو اليوم اتغيّر والسجل ليوم قديم، نعرضه زي ما هو لحد ما يبدأ يوم جديد */
+$('calToggle').addEventListener('click', () => {
+  calOpen = !calOpen;
+  saveJSON(CALOPEN_KEY, calOpen);
+  renderCal();
+});
+
+$('calPrev').addEventListener('click', () => {
+  calM--; if (calM < 0){ calM = 11; calY--; }
+  renderCal();
+});
+$('calNext').addEventListener('click', () => {
+  calM++; if (calM > 11){ calM = 0; calY++; }
+  renderCal();
+});
+
+$('modeDay').addEventListener('click', () => {
+  calMode = 'day'; rangeStart = null; rangeEnd = null;
+  renderCal(); renderReport();
+});
+$('modeRange').addEventListener('click', () => {
+  calMode = 'range'; rangeStart = null; rangeEnd = null;
+  renderCal(); renderReport();
+});
+
+$('dateBtn').addEventListener('click', () => {
+  calOpen = true;
+  saveJSON(CALOPEN_KEY, true);
+  renderCal();
+  const head = $('calHead');
+  if (head && head.scrollIntoView) head.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+$('calGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-day]');
+  if (!b) return;
+  const iso = b.getAttribute('data-day');
+  if (calMode === 'range'){
+    if (!rangeStart || (rangeStart && rangeEnd)){ rangeStart = iso; rangeEnd = null; }
+    else { rangeEnd = iso; }
+    renderCal(); renderReport();
+    return;
+  }
+  selectDay(iso);
+});
+
+$('rangeHint').addEventListener('click', e => {
+  if (e.target.closest('[data-act="range-reset"]')){
+    rangeStart = null; rangeEnd = null;
+    renderCal(); renderReport();
+  }
+});
+
+/* لو التطبيق فاتح على النهاردة وعدّى نص الليل، ننقل لليوم الجديد لوحده */
+setInterval(() => {
+  const t = todayStr();
+  if (t !== lastToday){
+    if (selDate === lastToday) selectDay(t);
+    lastToday = t;
+  }
+}, 60000);
+
 renderAll();
 
 /* أوفلاين: تسجيل service worker (بيتجاهل الفشل بهدوء لو المتصفح مش داعم) */
@@ -618,6 +1039,7 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function(){});
   });
 }
+
 </script>
 </body>
 </html>
