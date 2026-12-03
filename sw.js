@@ -1,6 +1,6 @@
 /* حاسبة سعراتي — كاش بسيط يخلي التطبيق يفتح من غير نت بعد أول فتحة */
 const CACHE = 's7r-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
